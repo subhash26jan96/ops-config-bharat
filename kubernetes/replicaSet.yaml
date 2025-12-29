@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: my-replicatset
+spec:
+  replicas: 3
+  selector:
+    matchExpressions:
+      - {key: app, operator: In, values: [my-app]}
+  template:
+    metadata:
+      labels: 
+        app: my-app
+    spec:
+      containers:
+        - name: my-container
+          image: vimal13/apache-webserver-php
